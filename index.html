@@ -166,8 +166,8 @@
 
 <script>
 /* ====== НАСТРОЙКА ======
-   Сюда — email, на который будут приходить ответы (через formsubmit.co). */
-const EMAIL = "krizbest@gmail.com";
+   Ссылка на веб-приложение Google Apps Script, которое пишет ответы в Google Таблицу. */
+const SHEET_URL = "https://script.google.com/macros/s/AKfycby5yGiEizSw6jrQW0FqyVAsXwHPlqMF8rMGKwRh6yXUOv6Sm9yVGmajvAf7eA894A3W/exec";
 
 const QUESTIONS = [
   { id:"color", emoji:"🎨", q:"Какой твой любимый цвет?",
@@ -250,14 +250,10 @@ async function finish(){
   $("#quiz").classList.add("hidden");
   $("#end").classList.remove("hidden");
   burst();
-  const payload = { _subject:"💜 Лейла прошла тест!", _template:"table", _captcha:"false", "Время": new Date().toLocaleString("ru-RU") };
+  const payload = { "Время": new Date().toLocaleString("ru-RU") };
   QUESTIONS.forEach(Q => payload[Q.q] = answers[Q.id] || "—");
   try{
-    const r = await fetch("https://formsubmit.co/ajax/"+EMAIL, {
-      method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
-      body: JSON.stringify(payload)
-    });
-    if (!r.ok) throw 0;
+    await fetch(SHEET_URL, { method:"POST", mode:"no-cors", body: JSON.stringify(payload) });
     $("#status").textContent = "Ответы отправлены ✓";
   }catch(e){
     $("#status").innerHTML = 'Не получилось отправить 😢 <button class="btn ghost" onclick="finish()">Ещё раз</button>';
