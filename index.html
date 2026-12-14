@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Тест, чтобы узнать Лейлу 💜</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --lilac-50:#faf6fd; --lilac-100:#f1e8fa; --lilac-200:#e2cff4; --lilac-300:#cdb0ea;
+    --lilac-400:#b48ddc; --lilac-500:#9b6dcc; --lilac-600:#8052b3; --lilac-700:#653f8f;
+    --ink:#3d2b52; --leaf:#9fbf9a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{min-height:100%}
+  body{
+    font-family:'Nunito',system-ui,sans-serif; color:var(--ink);
+    background:radial-gradient(circle at 15% 10%,#fff 0,var(--lilac-100) 40%,var(--lilac-200) 100%);
+    min-height:100vh; display:flex; align-items:center; justify-content:center;
+    padding:24px 16px; overflow-x:hidden; position:relative;
+  }
+  /* floating petals */
+  .petal{position:fixed; top:-40px; pointer-events:none; opacity:.7; animation:fall linear infinite; z-index:0}
+  @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+
+  .corner{position:fixed; width:230px; pointer-events:none; z-index:0; opacity:.95}
+  .corner.tl{top:-20px; left:-30px}
+  .corner.br{bottom:-25px; right:-30px; transform:rotate(180deg)}
+
+  .card{
+    position:relative; z-index:1; width:100%; max-width:520px;
+    background:rgba(255,255,255,.82); backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.9); border-radius:28px;
+    box-shadow:0 20px 50px -15px rgba(101,63,143,.35);
+    padding:38px 30px 30px; text-align:center;
+  }
+  .card::before{
+    content:""; position:absolute; inset:8px; border-radius:22px;
+    border:1.5px dashed var(--lilac-300); pointer-events:none;
+  }
+  h1{font-family:'Cormorant Garamond',serif; font-weight:600; font-size:2.4rem; line-height:1.1; color:var(--lilac-700)}
+  h1 em{font-style:italic; color:var(--lilac-500)}
+  .sub{margin:14px auto 26px; max-width:340px; color:#6c5a80; line-height:1.5}
+  .flower-badge{width:84px; margin:0 auto 10px; display:block}
+
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; border:none; cursor:pointer;
+    font:700 1rem 'Nunito',sans-serif; color:#fff; padding:14px 30px; border-radius:999px;
+    background:linear-gradient(135deg,var(--lilac-400),var(--lilac-600));
+    box-shadow:0 8px 20px -6px rgba(128,82,179,.6); transition:transform .15s, box-shadow .15s, opacity .2s;
+  }
+  .btn:hover{transform:translateY(-2px); box-shadow:0 12px 24px -6px rgba(128,82,179,.7)}
+  .btn:disabled{opacity:.45; cursor:default; transform:none}
+  .btn.ghost{background:transparent; color:var(--lilac-600); box-shadow:none; padding:14px 18px}
+
+  .progress{height:8px; background:var(--lilac-100); border-radius:99px; overflow:hidden; margin-bottom:8px}
+  .progress span{display:block; height:100%; width:0; background:linear-gradient(90deg,var(--lilac-300),var(--lilac-500)); border-radius:99px; transition:width .4s ease}
+  .count{font-size:.85rem; color:var(--lilac-500); font-weight:700; letter-spacing:.04em; margin-bottom:22px}
+  .q-emoji{font-size:2.4rem; margin-bottom:6px}
+  .q-title{font-family:'Cormorant Garamond',serif; font-size:1.85rem; font-weight:600; color:var(--lilac-700); margin-bottom:22px; line-height:1.15}
+
+  .options{display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-bottom:16px}
+  .opt{
+    border:1.5px solid var(--lilac-200); background:#fff; color:var(--ink);
+    padding:10px 18px; border-radius:999px; cursor:pointer; font:600 .95rem 'Nunito',sans-serif;
+    transition:all .15s;
+  }
+  .opt:hover{border-color:var(--lilac-400); background:var(--lilac-50)}
+  .opt.sel{background:var(--lilac-500); border-color:var(--lilac-500); color:#fff; box-shadow:0 6px 14px -6px rgba(128,82,179,.7)}
+  .opt .dot{display:inline-block; width:12px; height:12px; border-radius:50%; margin-right:6px; vertical-align:-1px; border:1px solid rgba(0,0,0,.1)}
+
+  input[type=text], textarea{
+    width:100%; border:1.5px solid var(--lilac-200); border-radius:16px; background:#fff;
+    padding:13px 16px; font:400 1rem 'Nunito',sans-serif; color:var(--ink); outline:none; transition:border .15s, box-shadow .15s;
+  }
+  textarea{resize:vertical; min-height:90px}
+  input[type=text]:focus, textarea:focus{border-color:var(--lilac-400); box-shadow:0 0 0 4px rgba(180,141,220,.2)}
+  .nav{display:flex; justify-content:space-between; align-items:center; margin-top:24px}
+
+  .screen{animation:in .45s ease both}
+  @keyframes in{from{opacity:0; transform:translateY(12px)}to{opacity:1; transform:none}}
+  .hidden{display:none}
+  .status{margin-top:14px; font-size:.9rem; color:#8a7a9c; min-height:1.2em}
+  .heart{display:inline-block; animation:beat 1.2s ease-in-out infinite}
+  @keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+  .hp{position:absolute; left:-9999px}
+  @media (max-width:480px){
+    .card{padding:32px 20px 24px} h1{font-size:2rem} .q-title{font-size:1.6rem}
+    .corner{width:150px}
+  }
+</style>
+</head>
+<body>
+
+<!-- corner lilac branches -->
+<svg class="corner tl" viewBox="0 0 220 220" aria-hidden="true">
+  <defs>
+    <g id="bloom">
+      <circle cx="0" cy="-6" r="6"/><circle cx="6" cy="0" r="6"/><circle cx="0" cy="6" r="6"/><circle cx="-6" cy="0" r="6"/>
+    </g>
+  </defs>
+  <path d="M10 10 C70 40,110 80,150 160" stroke="#9fbf9a" stroke-width="3" fill="none"/>
+  <path d="M60 40 q30 -20 55 -5 q-25 20 -55 5z" fill="#b5d1b0"/>
+  <path d="M100 95 q35 -5 50 20 q-30 5 -50 -20z" fill="#a8c7a3"/>
+  <g fill="#cdb0ea"><use href="#bloom" x="30" y="30"/><use href="#bloom" x="48" y="22"/><use href="#bloom" x="42" y="44"/><use href="#bloom" x="22" y="50"/></g>
+  <g fill="#b48ddc"><use href="#bloom" x="62" y="60"/><use href="#bloom" x="78" y="52"/><use href="#bloom" x="74" y="74"/><use href="#bloom" x="58" y="82"/></g>
+  <g fill="#e2cff4"><use href="#bloom" x="96" y="88"/><use href="#bloom" x="112" y="102"/><use href="#bloom" x="98" y="112"/></g>
+  <g fill="#9b6dcc"><use href="#bloom" x="125" y="128"/><use href="#bloom" x="138" y="142"/><use href="#bloom" x="124" y="150"/></g>
+  <g fill="#fff" opacity=".8"><circle cx="30" cy="30" r="2"/><circle cx="62" cy="60" r="2"/><circle cx="96" cy="88" r="2"/><circle cx="125" cy="128" r="2"/><circle cx="74" cy="74" r="2"/><circle cx="42" cy="44" r="2"/></g>
+</svg>
+<svg class="corner br" viewBox="0 0 220 220" aria-hidden="true">
+  <path d="M10 10 C70 40,110 80,150 160" stroke="#9fbf9a" stroke-width="3" fill="none"/>
+  <path d="M60 40 q30 -20 55 -5 q-25 20 -55 5z" fill="#b5d1b0"/>
+  <path d="M100 95 q35 -5 50 20 q-30 5 -50 -20z" fill="#a8c7a3"/>
+  <g fill="#b48ddc"><use href="#bloom" x="30" y="30"/><use href="#bloom" x="48" y="22"/><use href="#bloom" x="42" y="44"/></g>
+  <g fill="#cdb0ea"><use href="#bloom" x="62" y="60"/><use href="#bloom" x="78" y="52"/><use href="#bloom" x="74" y="74"/><use href="#bloom" x="58" y="82"/></g>
+  <g fill="#9b6dcc"><use href="#bloom" x="96" y="88"/><use href="#bloom" x="112" y="102"/><use href="#bloom" x="98" y="112"/></g>
+  <g fill="#e2cff4"><use href="#bloom" x="125" y="128"/><use href="#bloom" x="138" y="142"/><use href="#bloom" x="124" y="150"/></g>
+</svg>
+
+<main class="card">
+  <!-- START -->
+  <section id="start" class="screen">
+    <svg class="flower-badge" viewBox="-50 -50 100 100" aria-hidden="true">
+      <g fill="#cdb0ea">
+        <ellipse rx="14" ry="26" transform="rotate(0) translate(0,-20)"/>
+        <ellipse rx="14" ry="26" transform="rotate(72) translate(0,-20)"/>
+        <ellipse rx="14" ry="26" transform="rotate(144) translate(0,-20)"/>
+        <ellipse rx="14" ry="26" transform="rotate(216) translate(0,-20)"/>
+        <ellipse rx="14" ry="26" transform="rotate(288) translate(0,-20)"/>
+      </g>
+      <g fill="#b48ddc" opacity=".7">
+        <ellipse rx="8" ry="16" transform="rotate(36) translate(0,-16)"/>
+        <ellipse rx="8" ry="16" transform="rotate(108) translate(0,-16)"/>
+        <ellipse rx="8" ry="16" transform="rotate(180) translate(0,-16)"/>
+        <ellipse rx="8" ry="16" transform="rotate(252) translate(0,-16)"/>
+        <ellipse rx="8" ry="16" transform="rotate(324) translate(0,-16)"/>
+      </g>
+      <circle r="9" fill="#f6e3a1"/><circle r="4" fill="#e8c96a"/>
+    </svg>
+    <h1>Тест, чтобы<br>узнать <em>Лейлу</em></h1>
+    <p class="sub">Пара простых вопросов — отвечай честно и не торопись 🌸</p>
+    <button class="btn" id="go">Начать <span>→</span></button>
+  </section>
+
+  <!-- QUESTION -->
+  <section id="quiz" class="hidden">
+    <div class="progress"><span id="bar"></span></div>
+    <div class="count" id="count"></div>
+    <div id="qbox"></div>
+    <div class="nav">
+      <button class="btn ghost" id="back">← Назад</button>
+      <button class="btn" id="next" disabled>Дальше →</button>
+    </div>
+  </section>
+
+  <!-- END -->
+  <section id="end" class="hidden screen">
+    <div class="q-emoji">💜</div>
+    <h1>Спасибо, <em>Лейла</em>!</h1>
+    <p class="sub" id="endtext">Теперь я знаю тебя чуточку лучше <span class="heart">🌸</span></p>
+    <div class="status" id="status"></div>
+  </section>
+</main>
+
+<script>
+/* ====== НАСТРОЙКА ======
+   Сюда — email, на который будут приходить ответы (через formsubmit.co). */
+const EMAIL = "krizbest@gmail.com";
+
+const QUESTIONS = [
+  { id:"color", emoji:"🎨", q:"Какой твой любимый цвет?",
+    opts:[["Сиреневый","#c8a2e8"],["Розовый","#f4a7c0"],["Голубой","#9cc9f0"],["Белый","#ffffff"],["Чёрный","#2b2b2b"],["Красный","#e5484d"],["Зелёный","#7fc48a"],["Жёлтый","#f5d76e"]], other:true },
+  { id:"eyes", emoji:"👀", q:"Какого цвета у тебя глаза?",
+    opts:[["Карие","#6b4423"],["Тёмно-карие","#3b2414"],["Зелёные","#5f8f5a"],["Голубые","#7fb3e0"],["Серые","#9aa3ab"],["Медовые","#c08a3e"]], other:true },
+  { id:"flowers", emoji:"🌷", q:"Какие цветы ты любишь?",
+    opts:["Розы","Пионы","Тюльпаны","Лилии","Ромашки","Сирень","Орхидеи"], other:true },
+  { id:"season", emoji:"🍂", q:"Любимое время года?",
+    opts:["Весна 🌸","Лето ☀️","Осень 🍁","Зима ❄️"] },
+  { id:"drink", emoji:"☕", q:"Кофе или чай?",
+    opts:["Кофе","Чай","Какао","Смотря по настроению"] },
+  { id:"food", emoji:"🍰", q:"Твоя любимая еда или сладость?", text:"Например: суши, тирамису…" },
+  { id:"music", emoji:"🎧", q:"Какую музыку ты слушаешь?", text:"Жанр или любимый исполнитель" },
+  { id:"movie", emoji:"🎬", q:"Любимый фильм или сериал?", text:"Что можешь пересматривать бесконечно" },
+  { id:"pets", emoji:"🐾", q:"Кошки или собаки?",
+    opts:["Кошки 🐱","Собаки 🐶","Обе!","Никто"] },
+  { id:"place", emoji:"🌊", q:"Море или горы?",
+    opts:["Море","Горы","И то, и другое"] },
+  { id:"birthday", emoji:"🎂", q:"Когда у тебя день рождения?", text:"Например: 14 мая" },
+  { id:"dream", emoji:"✨", q:"О чём ты мечтаешь?", text:"Можно коротко 🙂", long:true },
+];
+
+const answers = {};
+let i = 0;
+const $ = s => document.querySelector(s);
+
+$("#go").onclick = () => { $("#start").classList.add("hidden"); $("#quiz").classList.remove("hidden"); render(); };
+$("#back").onclick = () => { if (i>0){ i--; render(); } };
+$("#next").onclick = () => { if (i < QUESTIONS.length-1){ i++; render(); } else finish(); };
+
+function render(){
+  const Q = QUESTIONS[i];
+  $("#bar").style.width = ((i)/QUESTIONS.length*100)+"%";
+  $("#count").textContent = `Вопрос ${i+1} из ${QUESTIONS.length}`;
+  $("#back").style.visibility = i===0 ? "hidden":"visible";
+  $("#next").innerHTML = i===QUESTIONS.length-1 ? "Готово 💜" : "Дальше →";
+  const box = $("#qbox");
+  box.className = "screen"; void box.offsetWidth;
+  let html = `<div class="q-emoji">${Q.emoji}</div><div class="q-title">${Q.q}</div>`;
+  const cur = answers[Q.id] || "";
+  if (Q.opts){
+    html += `<div class="options">` + Q.opts.map(o=>{
+      const [label,color] = Array.isArray(o)? o : [o,null];
+      return `<button class="opt ${cur===label?'sel':''}" data-v="${label}">${color?`<span class="dot" style="background:${color}"></span>`:""}${label}</button>`;
+    }).join("") + `</div>`;
+    if (Q.other){
+      const isOther = cur && !Q.opts.some(o => (Array.isArray(o)?o[0]:o)===cur);
+      html += `<input type="text" id="other" placeholder="Или напиши свой вариант…" value="${isOther?escapeHtml(cur):""}">`;
+    }
+  } else if (Q.long){
+    html += `<textarea id="txt" placeholder="${Q.text}">${escapeHtml(cur)}</textarea>`;
+  } else {
+    html += `<input type="text" id="txt" placeholder="${Q.text}" value="${escapeHtml(cur)}">`;
+  }
+  box.innerHTML = html;
+  box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    answers[Q.id] = b.dataset.v;
+    box.querySelectorAll(".opt").forEach(x=>x.classList.toggle("sel", x===b));
+    const o = $("#other"); if (o) o.value = "";
+    update();
+  });
+  const t = $("#txt") || $("#other");
+  if (t){
+    t.oninput = () => {
+      if (t.value.trim()){ answers[Q.id] = t.value.trim(); box.querySelectorAll(".opt").forEach(x=>x.classList.remove("sel")); }
+      else if (t.id==="txt" || !Q.opts.some(o=>(Array.isArray(o)?o[0]:o)===answers[Q.id])) delete answers[Q.id];
+      update();
+    };
+    t.onkeydown = e => { if (e.key==="Enter" && !e.shiftKey && !$("#next").disabled){ e.preventDefault(); $("#next").click(); } };
+    if (!Q.opts) setTimeout(()=>t.focus(), 50);
+  }
+  update();
+}
+function update(){ $("#next").disabled = !answers[QUESTIONS[i].id]; }
+function escapeHtml(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+async function finish(){
+  $("#bar").style.width = "100%";
+  $("#quiz").classList.add("hidden");
+  $("#end").classList.remove("hidden");
+  burst();
+  const payload = { _subject:"💜 Лейла прошла тест!", _template:"table", _captcha:"false", "Время": new Date().toLocaleString("ru-RU") };
+  QUESTIONS.forEach(Q => payload[Q.q] = answers[Q.id] || "—");
+  try{
+    const r = await fetch("https://formsubmit.co/ajax/"+EMAIL, {
+      method:"POST", headers:{ "Content-Type":"application/json", "Accept":"application/json" },
+      body: JSON.stringify(payload)
+    });
+    if (!r.ok) throw 0;
+    $("#status").textContent = "Ответы отправлены ✓";
+  }catch(e){
+    $("#status").innerHTML = 'Не получилось отправить 😢 <button class="btn ghost" onclick="finish()">Ещё раз</button>';
+  }
+}
+
+/* petals */
+function petal(x, delay, dur, size, color){
+  const p = document.createElementNS("http://www.w3.org/2000/svg","svg");
+  p.setAttribute("viewBox","0 0 20 20"); p.classList.add("petal");
+  p.style.cssText = `left:${x}vw; width:${size}px; animation-duration:${dur}s; animation-delay:${delay}s`;
+  p.innerHTML = `<path d="M10 0 C18 6,18 14,10 20 C2 14,2 6,10 0z" fill="${color}"/>`;
+  document.body.appendChild(p); return p;
+}
+const COLS = ["#cdb0ea","#e2cff4","#b48ddc","#d9c2f0","#f1e8fa"];
+for (let k=0;k<14;k++) petal(Math.random()*100, -Math.random()*14, 9+Math.random()*8, 10+Math.random()*12, COLS[k%COLS.length]);
+function burst(){
+  for (let k=0;k<30;k++){
+    const p = petal(Math.random()*100, Math.random()*1.5, 4+Math.random()*3, 12+Math.random()*14, COLS[k%COLS.length]);
+    p.style.animationIterationCount = 1; setTimeout(()=>p.remove(), 9000);
+  }
+}
+</script>
+</body>
+</html>
